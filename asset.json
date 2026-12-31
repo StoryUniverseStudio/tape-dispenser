@@ -1,0 +1,77 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
+  "schema": 1,
+  "name": "tape-dispenser",
+  "title": "Tape dispenser",
+  "description": "One adjustable desk tape dispenser for Blender, with a roll of clear tape that runs down.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/tape-dispenser",
+  "tags": ["2000s", "desk", "dispenser", "office", "stationery", "tape"],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "tape-dispenser", "name": "Tape dispenser", "offer": {"kind": "node_group", "name": "Tape dispenser"}, "settings": {"Seed": 1}},
+    {
+      "id": "tape-dispenser-low",
+      "name": "Tape dispenser low",
+      "offer": {"kind": "node_group", "name": "Tape dispenser"},
+      "settings": {"Seed": 2, "Tape left": 0.15, "Pulled out": 0.012}
+    },
+    {
+      "id": "tape-dispenser-wide",
+      "name": "Tape dispenser wide",
+      "offer": {"kind": "node_group", "name": "Tape dispenser"},
+      "settings": {"Seed": 3, "Tape width": 0.025, "Length": 0.165}
+    }
+  ],
+  "movement": [
+    {"offer": {"kind": "node_group", "name": "Tape dispenser"}, "setting": "Roll turned", "kind": "turn"},
+    {"offer": {"kind": "node_group", "name": "Tape dispenser"}, "setting": "Pulled out", "kind": "slide"}
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Tape dispenser",
+        "kind": "node_group",
+        "file": "Tape dispenser.blend",
+        "settings": [
+          {"name": "Length", "type": "number", "unit": "m", "default": 0.152, "min": 0.11, "max": 0.24, "description": "Front to back"},
+          {"name": "Tape width", "type": "number", "unit": "m", "default": 0.019, "min": 0.01, "max": 0.05},
+          {
+            "name": "Tape left",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.8,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "0 is an empty hub, and 1 is a new roll"
+          },
+          {
+            "name": "Pulled out",
+            "type": "number",
+            "unit": "m",
+            "default": 0.004,
+            "min": 0.0,
+            "max": 0.06,
+            "description": "How far the tape sticks out past the cutter"
+          },
+          {"name": "Roll turned", "type": "number", "unit": "rad", "default": 0.0, "min": -100.0, "max": 100.0},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Body", "Hub", "Tape", "Cutter", "Pad"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Tape dispenser", "kind": "object", "file": "Tape dispenser.blend"}
+    ]
+  }
+}
